@@ -1,0 +1,21 @@
+﻿@using Chat.MVC.Services
+@inject ClaimService _claimService
+@{
+    ViewData["Title"] = "Home Page";
+
+    string user = _claimService.ObtenerUsuario();
+}
+
+<h1>Bienvenido @user</h1>
+
+<div id="PanelMensajes"></div>
+
+<form onsubmit="enviarMensaje(); return false">
+    <input id="InputMensaje" type="text" class="form-control" placeholder="Escribir Mensaje">
+</form>
+
+<script>
+    $(document).ready(function(){
+        conectarmeSignalR();
+    })
+</script>
